@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vault" />
+  <meta name="theme-color" content="#05070d" />
+  <title>CloakVault Next</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <main id="authScreen" class="screen auth-screen active">
+    <section class="auth-card">
+      <div class="auth-orb"></div>
+      <p class="eyebrow">Secure Authentication</p>
+      <h1>CloakVault</h1>
+      <p id="authSubtitle" class="muted">Enter 4-digit passcode</p>
+
+      <div id="pinDots" class="pin-dots" aria-label="Passcode indicator">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <p id="authMessage" class="auth-message">Protected session locked</p>
+
+      <div class="keypad" aria-label="Numeric keypad">
+        <button data-key="1">1</button>
+        <button data-key="2">2</button>
+        <button data-key="3">3</button>
+        <button data-key="4">4</button>
+        <button data-key="5">5</button>
+        <button data-key="6">6</button>
+        <button data-key="7">7</button>
+        <button data-key="8">8</button>
+        <button data-key="9">9</button>
+        <button id="clearPin" class="ghost-key">CLR</button>
+        <button data-key="0">0</button>
+        <button id="backspacePin" class="ghost-key">⌫</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="appScreen" class="screen app-screen">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Private Workspace</p>
+        <h2 id="pageTitle">Vault</h2>
+      </div>
+      <div class="top-actions">
+        <button id="wipeBtn" class="icon-btn danger-icon" title="Emergency wipe">🗑️</button>
+        <button id="lockBtn" class="icon-btn" title="Lock app">🔒</button>
+      </div>
+    </header>
+
+    <nav class="side-rail" aria-label="Vault sections">
+      <button class="rail-btn active" data-page="dashboard">
+        <span>⌂</span><small>Home</small>
+      </button>
+      <button class="rail-btn" data-page="photos">
+        <span>▧</span><small>Photos</small>
+      </button>
+      <button class="rail-btn" data-page="contacts">
+        <span>☎</span><small>Phone</small>
+      </button>
+      <button class="rail-btn" data-page="notes">
+        <span>✎</span><small>Notes</small>
+      </button>
+      <button class="rail-btn" data-page="links">
+        <span>↗</span><small>Links</small>
+      </button>
+    </nav>
+
+    <section id="dashboardPage" class="page active">
+      <div class="hero-panel">
+        <div>
+          <p class="eyebrow">Cloaked Mode</p>
+          <h1>Private folders. Clean access. Zero bottom nav pain.</h1>
+          <p class="muted">Use the side rail so cracked lower screens do not block the controls.</p>
+        </div>
+        <button id="quickFolderBtn" class="primary-btn">+ New Folder</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span id="statFolders">0</span><p>Folders</p></article>
+        <article class="stat-card"><span id="statPhotos">0</span><p>Photos</p></article>
+        <article class="stat-card"><span id="statItems">0</span><p>Saved Items</p></article>
+      </div>
+
+      <div class="info-card">
+        <h3>How it works</h3>
+        <p>Folders can hold photos, phone/contact details, links, and notes. Opening any folder requires the vault passcode again.</p>
+      </div>
+    </section>
+
+    <section id="photosPage" class="page">
+      <div class="section-head">
+        <div><h2>Photo Vault</h2><p class="muted">Upload compressed photos into folders.</p></div>
+        <button class="primary-btn create-folder" data-type="photos">+ Folder</button>
+      </div>
+      <div id="photoFolders" class="folder-grid"></div>
+    </section>
+
+    <section id="contactsPage" class="page">
+      <div class="section-head">
+        <div><h2>Phone Vault</h2><p class="muted">Save numbers, handles, and contact notes.</p></div>
+        <button class="primary-btn create-folder" data-type="contacts">+ Folder</button>
+      </div>
+      <div id="contactFolders" class="folder-grid"></div>
+    </section>
+
+    <section id="notesPage" class="page">
+      <div class="section-head">
+        <div><h2>Notes Vault</h2><p class="muted">Private quick notes by folder.</p></div>
+        <button class="primary-btn create-folder" data-type="notes">+ Folder</button>
+      </div>
+      <div id="noteFolders" class="folder-grid"></div>
+    </section>
+
+    <section id="linksPage" class="page">
+      <div class="section-head">
+        <div><h2>Link Vault</h2><p class="muted">Tap saved links to copy them.</p></div>
+        <button class="primary-btn create-folder" data-type="links">+ Folder</button>
+      </div>
+      <div id="linkFolders" class="folder-grid"></div>
+    </section>
+  </main>
+
+  <div id="folderModal" class="modal">
+    <div class="modal-card folder-view">
+      <div class="modal-head">
+        <div>
+          <p id="folderTypeLabel" class="eyebrow">Folder</p>
+          <h2 id="folderTitle">Folder</h2>
+        </div>
+        <button class="icon-btn close-modal">×</button>
+      </div>
+
+      <div class="folder-actions">
+        <button id="addItemBtn" class="primary-btn">+ Add Item</button>
+        <button id="addLinkBtn" class="secondary-btn">+ Add Link</button>
+        <button id="thumbBtn" class="secondary-btn">Thumbnail</button>
+        <button id="renameFolderBtn" class="secondary-btn">Rename</button>
+        <button id="deleteFolderBtn" class="danger-btn">Delete</button>
+      </div>
+
+      <div id="folderItems" class="item-list"></div>
+    </div>
+  </div>
+
+  <div id="formModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="formTitle">Add Item</h2>
+        <button class="icon-btn close-form">×</button>
+      </div>
+      <div id="dynamicForm"></div>
+    </div>
+  </div>
+
+  <div id="reauthModal" class="modal">
+    <div class="modal-card mini-auth">
+      <h2>Folder Locked</h2>
+      <p class="muted">Enter vault passcode to open this folder.</p>
+      <input id="reauthInput" class="text-input" type="password" inputmode="numeric" placeholder="Passcode" />
+      <p id="reauthMsg" class="auth-message"></p>
+      <div class="row">
+        <button id="reauthCancel" class="secondary-btn">Cancel</button>
+        <button id="reauthSubmit" class="primary-btn">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="wipeModal" class="modal">
+    <div class="modal-card mini-auth">
+      <h2>Emergency Wipe</h2>
+      <p class="muted">You are about to delete all data. Enter pin to confirm.</p>
+      <input id="wipeInput" class="text-input" type="password" inputmode="numeric" placeholder="Passcode" />
+      <p id="wipeMsg" class="auth-message"></p>
+      <div class="row">
+        <button id="wipeCancel" class="secondary-btn">Cancel</button>
+        <button id="wipeConfirm" class="danger-btn">Delete All Data</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="galleryModal" class="gallery">
+    <button id="galleryClose" class="gallery-close">×</button>
+    <button id="galleryPrev" class="gallery-nav left">‹</button>
+    <img id="galleryImage" alt="Vault photo" />
+    <button id="galleryNext" class="gallery-nav right">›</button>
+    <p id="galleryCounter"></p>
+  </div>
+
+  <input id="hiddenImageInput" type="file" accept="image/*" hidden />
+  <input id="hiddenThumbInput" type="file" accept="image/*" hidden />
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
